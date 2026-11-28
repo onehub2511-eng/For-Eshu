@@ -1,0 +1,30 @@
+{
+  "name": "for-eshu-from-daksu",
+  "version": "1.0.4",
+  "private": true,
+  "description": "A private, responsive digital keepsake with an elegant D&E identity and editorial photo layout.",
+  "main": "server.js",
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "backup": "node scripts/backup-database.js",
+    "create-user": "node scripts/create-user.js",
+    "check": "node scripts/check-project.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.10.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

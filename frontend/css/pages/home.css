@@ -1,0 +1,53 @@
+/* Home composition refinements for the supplied, authentic photograph. */
+.hero-photo-link {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  max-height: min(66svh, 620px);
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+  background: var(--background-secondary);
+  text-align: left;
+  isolation: isolate;
+}
+.hero-photo-link::after {
+  position: absolute;
+  z-index: 0;
+  inset: 35% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(9,7,13,.76));
+  content: '';
+  pointer-events: none;
+}
+.hero-photo-link .hero-photo { z-index: 0; object-fit: contain; object-position: center; background: var(--background-secondary); }
+.hero-photo-caption {
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+}
+.hero-photo-caption span {
+  color: #E2B87C;
+  font-family: var(--sans);
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.hero-photo-caption strong {
+  color: #F7F0EB;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 400;
+}
+.hero-photo-link:focus-visible { outline-offset: 6px; }
+.hero-note { position: relative; right: auto; bottom: auto; width: min(220px, 78%); margin: 14px 0 0 auto; }
+@media (max-width: 900px) {
+  .hero-photo-link { max-height: min(64svh, 560px); }
+}
+@media (max-width: 600px) {
+  .hero-photo-link { max-height: min(62svh, 520px); }
+  .hero-art { max-width: 480px; }
+}
+
+.hero-photo-link.is-photo-unavailable::after { display: none; }
+.hero-photo-fallback { display: grid; min-height: inherit; place-items: center; padding: 28px; color: var(--text-secondary); font-family: var(--serif); font-size: 1.35rem; text-align: center; }

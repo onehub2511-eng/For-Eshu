@@ -1,0 +1,14 @@
+h1,h2,h3,p { margin-top: 0; }
+.display-title,.welcome-title { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; line-height: .98; }
+.display-title { font-size: clamp(3.4rem,7vw,6.8rem); margin: 0 0 20px; }
+.display-title em,.welcome-title em,.login-card h1 em { color: var(--champagne); font-weight: 400; }
+.display-title--medium { font-size: clamp(3rem,5.5vw,5.5rem); }
+.eyebrow { margin: 0 0 18px; color: var(--champagne-muted); font-size: .65rem; font-weight: 700; letter-spacing: .19em; line-height: 1.5; }
+.lead { max-width: 650px; color: var(--text-secondary); font-family: var(--serif); font-size: clamp(1.35rem,2.2vw,1.85rem); line-height: 1.35; }
+.body-muted { color: var(--text-secondary); font-size: .91rem; line-height: 1.7; }
+.micro-note { margin: 36px auto 0; color: var(--text-secondary); text-align: center; font-size: .72rem; letter-spacing: .03em; opacity: .72; }
+.screen-heading { max-width: 850px; margin-bottom: clamp(36px,5vw,68px); }
+.screen-heading .lead { margin: 0; }
+.centered-intro { max-width: 800px; margin: 7vh auto 50px; text-align: center; }
+.centered-intro .display-title { margin-bottom: 18px; }
+.centered-intro .lead { margin: 0 auto 12px; }

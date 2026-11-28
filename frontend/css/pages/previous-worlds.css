@@ -1,0 +1,96 @@
+/* A keepsake archive for the four original gift sites. */
+.previous-worlds-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 22px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(110deg,rgba(57,16,30,.30),rgba(23,17,29,.74));
+}
+:root[data-theme="light"] .previous-worlds-intro { background: var(--surface); }
+.previous-worlds-intro__mark { color: var(--champagne); font-size: 1.8rem; }
+.previous-worlds-intro p { margin: 0; color: var(--text-secondary); font-family: var(--serif); font-size: 1.25rem; }
+.previous-worlds-intro__count { color: var(--champagne-muted); font-size: .56rem; font-weight: 700; letter-spacing: .15em; white-space: nowrap; }
+.previous-worlds-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.previous-world-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 390px;
+  grid-template-rows: auto minmax(145px,1fr) auto auto;
+  overflow: hidden;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #F7F0EB;
+  isolation: isolate;
+  transition: border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.previous-world-card::before { position: absolute; z-index: -1; inset: 0; content: ''; opacity: .92; }
+.previous-world-card:hover { transform: translateY(-4px); border-color: rgba(226,184,124,.48); box-shadow: 0 18px 48px rgba(0,0,0,.18); }
+.previous-world-card:focus-visible { outline-offset: 5px; }
+.previous-world-card__top,.previous-world-card__action { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.previous-world-card__top { color: #CDBFC8; font-size: .56rem; font-weight: 700; letter-spacing: .16em; }
+.previous-world-card__top span:last-child { color: var(--champagne); font-size: 1.05rem; }
+.previous-world-card__art { position: relative; display: grid; place-items: center; min-height: 160px; overflow: hidden; margin: 10px -4px 13px; }
+.previous-world-card__copy { display: grid; gap: 5px; }
+.previous-world-card__eyebrow { color: #D9B783; font-size: .55rem; font-weight: 700; letter-spacing: .15em; }
+.previous-world-card__copy strong { font-family: var(--serif); font-size: clamp(1.8rem,3vw,2.55rem); font-weight: 400; line-height: 1.02; }
+.previous-world-card__description { color: #D0C2CC; font-size: .75rem; line-height: 1.55; }
+.previous-world-card__action { margin-top: 20px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.16); color: #E8C790; font-size: .67rem; font-weight: 700; letter-spacing: .04em; }
+.previous-worlds-footnote { margin: 30px 0 0; color: var(--text-secondary); font-family: var(--serif); font-size: 1.2rem; font-style: italic; text-align: center; }
+
+.previous-world-card--stars { background: linear-gradient(145deg,#111528,#171426 54%,#211628); }
+.previous-world-card--stars::before { background: radial-gradient(circle at 50% 40%,rgba(128,115,199,.26),transparent 48%),radial-gradient(circle at 15% 75%,rgba(226,184,124,.08),transparent 30%); }
+.previous-world-card--dhwani { background: linear-gradient(145deg,#2a1724,#241721 55%,#17121b); }
+.previous-world-card--dhwani::before { background: radial-gradient(circle at 50% 45%,rgba(209,112,147,.18),transparent 50%),radial-gradient(circle at 80% 10%,rgba(226,184,124,.10),transparent 30%); }
+.previous-world-card--bouquet { background: linear-gradient(145deg,#1b2420,#202019 55%,#211a20); }
+.previous-world-card--bouquet::before { background: radial-gradient(circle at 50% 40%,rgba(141,159,114,.20),transparent 50%),radial-gradient(circle at 12% 90%,rgba(226,184,124,.08),transparent 30%); }
+.previous-world-card--gift { background: linear-gradient(145deg,#2b1921,#24151f 55%,#19141f); }
+.previous-world-card--gift::before { background: radial-gradient(circle at 50% 40%,rgba(200,123,148,.18),transparent 52%),radial-gradient(circle at 90% 8%,rgba(226,184,124,.12),transparent 28%); }
+
+/* Stars artwork */
+.orbit { position: absolute; width: 138px; height: 138px; border: 1px solid rgba(226,184,124,.35); border-radius: 50%; transform: rotate(-24deg) scaleY(.40); }
+.orbit--two { width: 176px; height: 176px; border-color: rgba(166,158,220,.34); transform: rotate(36deg) scaleY(.42); }
+.orbit__star { color: #f2dcae; font-size: 3rem; text-shadow: 0 0 24px rgba(242,220,174,.6); }
+.orbit__dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #e9c98f; box-shadow: 0 0 18px rgba(233,201,143,.8); }
+.orbit__dot--one { top: 36px; left: calc(50% - 70px); }.orbit__dot--two { right: calc(50% - 86px); bottom: 34px; width: 6px; height: 6px; background: #c4b9ff; }
+/* Flower artwork */
+.art-flower { position: absolute; color: #e8b2c5; font-size: 4rem; text-shadow: 0 7px 26px rgba(222,147,178,.25); }
+.art-flower--one { left: calc(50% - 77px); top: 18px; transform: rotate(-15deg) scale(.76); }
+.art-flower--two { right: calc(50% - 83px); top: 12px; transform: rotate(12deg) scale(.9); color: #f0d3b4; }
+.art-flower--three { left: calc(50% - 19px); bottom: 8px; transform: rotate(8deg) scale(1.05); color: #d78ea9; }
+.art-flower__center { position: absolute; top: calc(50% - 10px); left: calc(50% - 11px); color: #f5dca7; font-size: 1.3rem; }
+/* Bouquet artwork */
+.bouquet-wrap { position: absolute; bottom: 12px; width: 116px; height: 68px; border: 1px solid rgba(226,184,124,.45); border-top: 0; border-radius: 0 0 55% 55%; background: linear-gradient(110deg,rgba(196,147,118,.16),rgba(226,184,124,.05)); transform: perspective(90px) rotateX(-8deg); }
+.bouquet-stem { position: absolute; bottom: 48px; left: 50%; width: 2px; height: 96px; background: #9cae7e; transform-origin: bottom; }
+.bouquet-stem--one { transform: rotate(-20deg); }.bouquet-stem--two { transform: rotate(22deg); height: 83px; }
+.bouquet-flower { position: absolute; color: #e8c2a2; font-size: 3.3rem; text-shadow: 0 5px 18px rgba(0,0,0,.18); }
+.bouquet-flower--one { top: 15px; left: calc(50% - 70px); transform: rotate(-13deg); }.bouquet-flower--two { top: 0; left: calc(50% - 24px); color: #d7b2bd; font-size: 3.8rem; }.bouquet-flower--three { top: 18px; right: calc(50% - 72px); color: #e1b9a5; transform: rotate(18deg); }
+/* Gift artwork */
+.gift-box { position: relative; width: 110px; height: 82px; margin-top: 38px; border: 1px solid rgba(226,184,124,.62); background: linear-gradient(135deg,#9c566c,#663147); box-shadow: 0 18px 34px rgba(0,0,0,.22); }
+.gift-box__lid { position: absolute; top: -13px; left: -9px; width: 126px; height: 18px; border: 1px solid rgba(226,184,124,.65); background: #b57587; }
+.gift-box__ribbon { position: absolute; inset: 0 auto 0 50%; width: 14px; background: rgba(236,204,153,.88); transform: translateX(-50%); }
+.gift-box__bow { position: absolute; top: -34px; left: 50%; width: 48px; height: 24px; border: 4px solid #e5c38d; border-radius: 50% 50% 5px 50%; transform: translateX(-50%) rotate(-8deg); }
+.gift-spark { position: absolute; color: #f0d9ad; font-size: 1.8rem; }.gift-spark--one { top: 12px; left: calc(50% - 85px); }.gift-spark--two { right: calc(50% - 92px); bottom: 20px; font-size: 1.2rem; }
+
+@media (max-width: 900px) {
+  .previous-worlds-grid { gap: 12px; }
+  .previous-world-card { min-height: 360px; padding: 17px; }
+}
+@media (max-width: 600px) {
+  .previous-worlds-intro { grid-template-columns: auto minmax(0,1fr); gap: 10px 13px; padding: 14px; }
+  .previous-worlds-intro p { font-size: 1.1rem; }
+  .previous-worlds-intro__count { grid-column: 2; }
+  .previous-worlds-grid { grid-template-columns: 1fr; gap: 12px; }
+  .previous-world-card { min-height: 345px; grid-template-rows: auto minmax(138px,1fr) auto auto; padding: 17px 19px; }
+  .previous-world-card__copy strong { font-size: 2.05rem; }
+  .previous-world-card__art { min-height: 145px; }
+  .previous-worlds-footnote { margin-top: 23px; padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .previous-world-card { transition: none; }
+  .previous-world-card:hover { transform: none; }
+}
